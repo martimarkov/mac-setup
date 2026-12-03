@@ -1,0 +1,21 @@
+# Linked to ~/.config/git/config by mac-setup. Your name and email go in
+# ~/.gitconfig (setup asks for them); personal aliases go in your overlay's
+# git/config, which is linked to ~/.config/git/config.local and included below.
+[core]
+	autocrlf = input
+[init]
+	defaultBranch = main
+[push]
+	autoSetupRemote = true
+[alias]
+	co = checkout
+	br = branch
+	ci = commit
+	st = status
+[filter "lfs"]
+	process = git-lfs filter-process
+	required = true
+	clean = git-lfs clean -- %f
+	smudge = git-lfs smudge -- %f
+[include]
+	path = config.local

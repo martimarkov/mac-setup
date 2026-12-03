@@ -1,0 +1,10 @@
+# Linked to ~/.ssh/config by mac-setup.
+#   ~/.ssh/config.local  which key each host uses on this Mac (not in git)
+#   ~/.ssh/config.d/     host aliases; your overlay's ssh/config is linked here
+# Includes come first so their settings win.
+Include ~/.ssh/config.local
+Include ~/.ssh/config.d/*
+
+Host *
+    AddKeysToAgent yes
+    UseKeychain yes

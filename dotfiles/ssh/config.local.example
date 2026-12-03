@@ -1,0 +1,5 @@
+# Machine-local SSH settings (not in git), loaded first by ~/.ssh/config.
+# Point each host at the key file you have on this Mac.
+
+# Host github.com
+#     IdentityFile ~/.ssh/<your-github-key>
