@@ -1,0 +1,4 @@
+# Host aliases, linked to ~/.ssh/config.d/overlay. Keys per host go in ~/.ssh/config.local.
+# Host myserver
+#     HostName server.example.com
+#     User ada

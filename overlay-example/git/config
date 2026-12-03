@@ -1,0 +1,6 @@
+# Linked to ~/.config/git/config.local and included by mac-setup's git config.
+# [user]
+# 	name = Ada Lovelace
+# 	email = ada@example.com
+# [alias]
+# 	lg = log --oneline --graph --decorate
