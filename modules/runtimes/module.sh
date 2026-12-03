@@ -3,7 +3,7 @@
 #@ title: Node and Python versions
 #@ order: 50
 #@ default: on
-#@ desc: Node LTS via nvm; Python via pyenv (needs the Languages group)
+#@ desc: Node LTS via nvm; Python via pyenv (installed if missing)
 #@ item: node | on | Node.js LTS through nvm
 #@ item: python | on | Python versions through pyenv (profile: python_versions)
 
@@ -23,8 +23,12 @@ run() {
 
   if has_item python; then
     if ! command -v pyenv >/dev/null 2>&1; then
-      warn "pyenv isn't installed (it's in the Languages group); skipped Python"
-      return 0
+      if command -v brew >/dev/null 2>&1; then
+        brew install -q pyenv
+      else
+        warn "pyenv isn't installed and Homebrew isn't either; skipped Python"
+        return 0
+      fi
     fi
     local root v versions=() first=""
     root="$(pyenv root)"
