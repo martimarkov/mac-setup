@@ -1,7 +1,7 @@
 #@ group: core
 #@ title: Core command-line tools
 #@ order: 10
-#@ default: on
+#@ default: always
 #@ desc: Homebrew essentials the rest of the setup uses
 tap "homebrew/services"
 # Mac App Store command-line interface
