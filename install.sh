@@ -122,7 +122,7 @@ deferred() {  # needs that only work with a person at the keyboard
 }
 modules_to_run() {
   if [ -n "$ONLY" ]; then
-    sel_modules | awk -F'\t' -v only=",$(echo "$ONLY" | tr ' ' ',')," 'index(only, "," $1 ",")'
+    sel_modules | awk -F'\037' -v only=",$(echo "$ONLY" | tr ' ' ',')," 'index(only, "," $1 ",")'
   else
     sel_modules
   fi
@@ -135,7 +135,7 @@ if [ -z "$ONLY" ] && [ "$SKIP_BREW" = 0 ]; then
   awk -F'\t' '$1 == "G" && $6 > 0 { printf "      %-34s %d of %d\n", $3, $6, $7 }' "$MS_RESOLVED"
 fi
 note "Setup steps:"
-while IFS="$(printf '\t')" read -r mid needs _dir items; do
+while IFS="$(printf '\037')" read -r mid needs _dir items; do
   extra=""; deferred "$needs" && extra="  (left for you: needs ${needs})"
   printf '      %-34s %s%s\n' "$(title_of "$mid")" "$(echo "$items" | wc -w | tr -d ' ') settings" "$extra" | sed 's/ 0 settings//'
 done < <(modules_to_run)
@@ -143,7 +143,7 @@ note "Repeat this exactly with: $MS_ROOT/install.sh --select '$(sel_spec)'"
 
 if [ "$DRY_RUN" = 1 ]; then
   step "Brewfile (dry run)"; sel_brewfile
-  step "Steps with their settings (dry run)"; modules_to_run | awk -F'\t' '{ print "    " $1 ": " $4 }'
+  step "Steps with their settings (dry run)"; modules_to_run | awk -F'\037' '{ print "    " $1 ": " $4 }'
   exit 0
 fi
 
@@ -195,7 +195,7 @@ fi
 
 # --- Setup steps --------------------------------------------------------------
 # The step list comes in on fd 3, so a step that reads input gets the terminal (or nothing)
-while IFS="$(printf '\t')" read -r mid needs dir items <&3; do
+while IFS="$(printf '\037')" read -r mid needs dir items <&3; do
   if deferred "$needs"; then
     later "$(title_of "$mid") needs you at the keyboard ($needs): $MS_ROOT/install.sh --only $mid"
     continue

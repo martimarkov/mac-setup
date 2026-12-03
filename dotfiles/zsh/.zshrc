@@ -11,7 +11,7 @@ if [ -d "$HOME/.oh-my-zsh" ]; then
   source "$ZSH/oh-my-zsh.sh"
 fi
 
-export PATH="$HOME/.local/bin:$HOME/bin:$PATH"
+export PATH="$HOME/.local/bin:$PATH"
 
 command -v direnv >/dev/null 2>&1 && eval "$(direnv hook zsh)"
 

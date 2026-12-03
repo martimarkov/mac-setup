@@ -62,12 +62,13 @@ sel_brewfile() {
     END { printf "%s%s", taps, body }' "$MS_RESOLVED"
 }
 
-# Modules that will run: "mid<TAB>needs<TAB>dir<TAB>space-separated items", in order.
+# Modules that will run: "mid|needs|dir|space-separated items" (| is \037), in order.
+# Not tab: bash `read` merges empty tab-separated fields, which would shift columns.
 sel_modules() {
   awk -F'\t' '
     $1 == "M" { if (m != "") out(); m = $2; needs = $5; dir = $6; on = $10; ntot = $9; items = "" }
     $1 == "T" && $5 == 1 { items = items (items == "" ? "" : " ") $3 }
-    function out() { if ((ntot == 0 && on == 1) || items != "") print m "\t" needs "\t" dir "\t" items }
+    function out() { if ((ntot == 0 && on == 1) || items != "") print m "\037" needs "\037" dir "\037" items }
     END { if (m != "") out() }' "$MS_RESOLVED"
 }
 

@@ -27,8 +27,8 @@ run() {
 
   if has_item identity; then
     local name email
-    name="$(git config --global user.name 2>/dev/null || true)"
-    email="$(git config --global user.email 2>/dev/null || true)"
+    name="$(git config --global --includes user.name 2>/dev/null || true)"
+    email="$(git config --global --includes user.email 2>/dev/null || true)"
     [ -n "$name" ] || name="${MS_GIT_NAME:-$(profile_get git_name)}"
     [ -n "$email" ] || email="${MS_GIT_EMAIL:-$(profile_get git_email)}"
     if { [ -z "$name" ] || [ -z "$email" ]; } && is_tty && command -v gum >/dev/null 2>&1; then
@@ -36,8 +36,8 @@ run() {
       [ -n "$email" ] || email="$(gum input --header "Your email for git commits" --placeholder "ada@example.com")"
     fi
     if [ -n "$name" ] && [ -n "$email" ]; then
-      [ "$(git config --global user.name 2>/dev/null)" = "$name" ] || git config --file "$HOME/.gitconfig" user.name "$name"
-      [ "$(git config --global user.email 2>/dev/null)" = "$email" ] || git config --file "$HOME/.gitconfig" user.email "$email"
+      [ "$(git config --global --includes user.name 2>/dev/null)" = "$name" ] || git config --file "$HOME/.gitconfig" user.name "$name"
+      [ "$(git config --global --includes user.email 2>/dev/null)" = "$email" ] || git config --file "$HOME/.gitconfig" user.email "$email"
       note "git identity: $name <$email>"
     else
       later "Set your git identity: git config --file ~/.gitconfig user.name \"Your Name\"; git config --file ~/.gitconfig user.email you@example.com"
