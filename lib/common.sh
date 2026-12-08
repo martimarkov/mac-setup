@@ -12,6 +12,21 @@ later() {
   if [ -n "${MS_LATER:-}" ]; then printf '%s\n' "$*" >> "$MS_LATER"; else note "Later: $*"; fi
 }
 
+# install_layout PATH: copy a keyboard layout (.bundle or .keylayout) into
+# ~/Library/Keyboard Layouts unless it's already installed there or system-wide.
+install_layout() {
+  local src="$1" name
+  name="$(basename "$src")"
+  if [ -e "/Library/Keyboard Layouts/$name" ] || [ -e "$HOME/Library/Keyboard Layouts/$name" ]; then
+    note "already installed: $name"
+  else
+    mkdir -p "$HOME/Library/Keyboard Layouts"
+    ditto "$src" "$HOME/Library/Keyboard Layouts/$name"
+    note "installed $name"
+    later "Log out and back in, then add the new layout from $name in System Settings > Keyboard > Input Sources"
+  fi
+}
+
 # data_path REL: the overlay's copy of REL if it has one, else the template's.
 # Prints the path and succeeds only if one exists.
 data_path() {

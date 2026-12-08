@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>CFBundleIdentifier</key>
+	<string>org.sil.ukelele.keyboardlayout.bulgarian-keyboard</string>
+	<key>CFBundleName</key>
+	<string>Bulgarian - Keyboard</string>
+	<key>CFBundleVersion</key>
+	<string></string>
+	<key>KLInfo_Bulgarian - New Phonetic</key>
+	<dict>
+		<key>TICapsLockLanguageSwitchCapable</key>
+		<false/>
+		<key>TISIconIsTemplate</key>
+		<false/>
+		<key>TISInputSourceID</key>
+		<string>org.sil.ukelele.keyboardlayout.bulgarian-keyboard.bulgarian-newphonetic</string>
+		<key>TISIntendedLanguage</key>
+		<string>bg-BG</string>
+	</dict>
+</dict>
+</plist>
