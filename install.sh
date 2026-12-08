@@ -63,7 +63,8 @@ done
 
 # --- Overlay ------------------------------------------------------------------
 if [ "$OVERLAY_ARG" = none ]; then
-  rm -f "$STATE_DIR/overlay-path"
+  # Like remembering one, forgetting the overlay only happens on a real run
+  if [ "$DRY_RUN" = 0 ] && [ -z "$LIST" ]; then rm -f "$STATE_DIR/overlay-path"; fi
 elif [ -n "$OVERLAY_ARG" ]; then
   case "$OVERLAY_ARG" in
     *://*|git@*)
