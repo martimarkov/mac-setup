@@ -4,9 +4,14 @@
 #@ order: 74
 #@ default: off
 #@ desc: Keyboard layouts that ship with mac-setup (pick the ones you want)
-#@ item: bulgarian-phonetic | off | Bulgarian New Phonetic (Windows 7 style), by Jordan Ilchev, MIT licence
+#@ item: bulgarian-phonetic | off | Bulgarian New Phonetic (Windows 7 style), adapted from Jordan Ilchev's layout
 
 # Each item maps to a file in layouts/; the matching .LICENSE file sits next to it.
+#
+# bulgarian-phonetic: adapted from github.com/jordanilchev/osx-new-phonetic (MIT).
+# The key mappings are unchanged; it's renamed "Bulgarian - New Phonetic", has
+# its own layout ID (-6597), uses the Unicode script group (126) and is packaged
+# as a .bundle with Ukelele.
 layout_file() {
   case "$1" in
     bulgarian-phonetic) printf '%s\n' "Bulgarian - Keyboard.bundle" ;;

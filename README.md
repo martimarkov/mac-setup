@@ -92,5 +92,5 @@ template step of the same name.
 | macos-defaults | 48 single settings (Finder, Dock, keyboard, trackpad, apps) |
 | auto-updates | macOS and App Store automatic updates (sudo) |
 | touchid | Touch ID for `sudo` (sudo) |
-| bundled-layouts | Keyboard layouts shipped here, each off until you tick it: Bulgarian New Phonetic ([osx-new-phonetic](https://github.com/jordanilchev/osx-new-phonetic), MIT) |
+| bundled-layouts | Keyboard layouts shipped here, each off until you tick it: Bulgarian New Phonetic, adapted from [osx-new-phonetic](https://github.com/jordanilchev/osx-new-phonetic) (MIT; renamed, own ID, Unicode script group, packaged as a bundle) |
 | keyboard-layouts, app-prefs, iterm2-prefs, dock | Only when your overlay has `keyboard/`, `prefs/`, `iterm2/`, `dock.txt` |
