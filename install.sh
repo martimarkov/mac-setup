@@ -93,7 +93,13 @@ if [ -n "$PROFILE" ]; then
 fi
 for s in ${SELECTS[@]+"${SELECTS[@]}"}; do sel_add "$s"; done
 if [ -n "$ONLY" ]; then
-  for m in $(echo "$ONLY" | tr ',' ' '); do sel_add "+$m"; done
+  # Switch on steps that aren't selected yet. Steps that are keep their ticked
+  # settings: "+step" would reset those to the step's defaults.
+  sel_resolve
+  on_now="$(sel_modules | cut -d"$(printf '\037')" -f1)"
+  for m in $(echo "$ONLY" | tr ',' ' '); do
+    printf '%s\n' "$on_now" | grep -qx -- "$m" || sel_add "+$m"
+  done
 fi
 sel_resolve
 
